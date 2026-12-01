@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -75,6 +75,7 @@
 
       <!-- Desktop Nav -->
       <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-navy-900 transition-colors">About</a>
         <a href="#projects" class="hover:text-navy-900 transition-colors">Projects</a>
         <a href="#dashboards" class="hover:text-navy-900 transition-colors">Financial Models</a>
         <a href="#writing" class="hover:text-navy-900 transition-colors">Writing Samples</a>
@@ -91,6 +92,7 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
       <div class="flex flex-col space-y-2 text-sm font-medium text-slate-700">
+        <a href="#about" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">About</a>
         <a href="#projects" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Projects</a>
         <a href="#dashboards" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Financial Models</a>
         <a href="#writing" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Writing Samples</a>
@@ -160,6 +162,69 @@
               </dl>
               <div class="mt-5 pt-4 border-t border-navy-700 text-xs text-slate-300 leading-relaxed">
                 Focus areas: energy and natural resources policy, regulatory oversight, investment optimization, and organizational finance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="border-b border-slate-200 bg-white py-14">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <!-- Photo Column -->
+          <div class="lg:col-span-4 flex flex-col items-center lg:items-start">
+            <div class="relative w-full max-w-[280px] aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-md">
+              <img
+                id="about-photo-img"
+                alt="Portrait of Markiana Schweitzer"
+                class="hidden h-full w-full object-cover"
+              />
+              <div id="about-photo-placeholder" class="flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
+                <div class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-maize-400/70 bg-navy-800 text-2xl font-bold tracking-tight text-maize-400">
+                  MS
+                </div>
+                <p class="mt-4 text-sm font-semibold text-white">Your Photo Here</p>
+                <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  Upload a file named <span class="font-mono text-maize-400">photo.jpg</span> to your GitHub repo to display it automatically.
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <input id="about-photo-input" type="file" accept="image/*" class="hidden" />
+              <button id="about-photo-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy-900 hover:bg-slate-100 transition-colors">
+                <i data-lucide="image" class="h-3.5 w-3.5 text-navy-600"></i>
+                <span>Preview Photo</span>
+              </button>
+              <span class="text-[11px] text-slate-500">Test a headshot locally</span>
+            </div>
+          </div>
+
+          <!-- Blurb Column -->
+          <div class="lg:col-span-8">
+            <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">About Me</span>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Hi, I'm Markiana</h2>
+            <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p>
+                I am a graduating senior at the University of Michigan studying Economics and Political Science, and a U.S. Air Force veteran who supervised an avionics maintenance team on the B-52H platform. My background brings together technical problem-solving, quantitative analysis, and public policy.
+              </p>
+              <p>
+                Through internships on Capitol Hill with Rep. Debbie Dingell, at GM Financial, and at the U.S. Environmental Protection Agency, I have focused on turning complex financial and legislative data into clear, grounded decisions. On campus, I serve as Treasurer for Student Veterans of America at U-M and play with Michigan Women's Ultimate.
+              </p>
+            </div>
+            <div class="mt-6 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Education</span>
+                <span class="mt-1 block text-xs font-bold text-navy-900">University of Michigan (Dec 2026)</span>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Military Service</span>
+                <span class="mt-1 block text-xs font-bold text-navy-900">U.S. Air Force Veteran (B-52H)</span>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Policy Focus</span>
+                <span class="mt-1 block text-xs font-bold text-navy-900">Energy, Natural Resources &amp; Data</span>
               </div>
             </div>
           </div>
@@ -1182,6 +1247,40 @@
       renderEconCharts();
       if (window.lucide) lucide.createIcons();
 
+      // About Me photo auto-loader (loads photo.jpg from GitHub Pages repo if present) & local preview
+      const aboutPhotoImg = document.getElementById('about-photo-img');
+      const aboutPhotoPlaceholder = document.getElementById('about-photo-placeholder');
+      const aboutPhotoInput = document.getElementById('about-photo-input');
+      const aboutPhotoBtn = document.getElementById('about-photo-btn');
+
+      if (aboutPhotoImg && aboutPhotoPlaceholder) {
+        aboutPhotoImg.addEventListener('load', () => {
+          aboutPhotoImg.classList.remove('hidden');
+          aboutPhotoPlaceholder.classList.add('hidden');
+        });
+        aboutPhotoImg.addEventListener('error', () => {
+          aboutPhotoImg.classList.add('hidden');
+          aboutPhotoPlaceholder.classList.remove('hidden');
+        });
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          aboutPhotoImg.src = 'photo.jpg';
+        }
+      }
+
+      if (aboutPhotoBtn && aboutPhotoInput) {
+        aboutPhotoBtn.addEventListener('click', () => aboutPhotoInput.click());
+        aboutPhotoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            aboutPhotoImg.src = ev.target.result;
+            showToast('Photo preview loaded');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       // Mobile menu toggle
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
@@ -1290,4 +1389,5 @@
     });
   </script>
 </body>
+</html>
 </html>
