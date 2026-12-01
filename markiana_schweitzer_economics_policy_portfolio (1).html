@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markiana Schweitzer | Economics &amp; Policy Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#071527',
+              900: '#0B1F3A',
+              800: '#132D52',
+              700: '#1D4173',
+              600: '#2A5796',
+            },
+            maize: {
+              500: '#C59B27',
+              400: '#DFB641',
+              100: '#FBF5E2',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(11, 31, 58, 0.12);
+      border-color: #CBD5E1;
+    }
+    .modal-backdrop {
+      background-color: rgba(7, 21, 39, 0.65);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-maize-100 selection:text-navy-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-lg bg-navy-900 px-4 py-3 text-sm font-medium text-white shadow-lg border border-navy-700">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-maize-400 shrink-0"></i>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-sm font-bold tracking-tight text-maize-400 shadow-sm group-hover:bg-navy-800 transition-colors">
+          MS
+        </div>
+        <div>
+          <span class="block text-sm font-bold text-navy-900 leading-tight">Markiana Schweitzer</span>
+          <span class="block text-xs text-slate-500">Economics &amp; Political Science</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-navy-900 transition-colors">About</a>
+        <a href="#projects" class="hover:text-navy-900 transition-colors">Projects</a>
+        <a href="#dashboards" class="hover:text-navy-900 transition-colors">Financial Models</a>
+        <a href="#writing" class="hover:text-navy-900 transition-colors">Writing Samples</a>
+        <a href="#experience" class="hover:text-navy-900 transition-colors">Experience</a>
+        <a href="#contact" class="rounded-lg bg-navy-900 px-4 py-2 text-white hover:bg-navy-800 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-slate-700">
+        <a href="#about" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">About</a>
+        <a href="#projects" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Projects</a>
+        <a href="#dashboards" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Financial Models</a>
+        <a href="#writing" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Writing Samples</a>
+        <a href="#experience" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100">Experience</a>
+        <a href="#contact" class="mobile-nav-link rounded-md bg-navy-900 px-3 py-2 text-center text-white">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-navy-900 text-white">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#DFB641 1px, transparent 1px); background-size: 24px 24px;"></div>
+      <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 rounded-full border border-navy-700 bg-navy-800/80 px-3.5 py-1 text-xs font-medium text-maize-400 mb-5">
+              <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i>
+              <span>University of Michigan, B.A. Economics &amp; Political Science (Dec 2026)</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight">
+              Quantitative Economics, Policy Research &amp; Financial Modeling
+            </h1>
+            <p class="mt-5 max-w-2xl text-base text-slate-300 sm:text-lg leading-relaxed">
+              I am Markiana Schweitzer, a U.S. Air Force veteran and graduating senior at the University of Michigan. My work combines quantitative analysis, financial modeling, and public policy research across Capitol Hill, federal agencies, and campus leadership.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#projects" class="inline-flex items-center gap-2 rounded-lg bg-maize-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-maize-400 transition-colors shadow-sm">
+                <span>Explore School Projects</span>
+                <i data-lucide="arrow-down" class="h-4 w-4"></i>
+              </a>
+              <button id="hero-copy-email" type="button" class="inline-flex items-center gap-2 rounded-lg border border-navy-600 bg-navy-800/70 px-5 py-2.5 text-sm font-medium text-white hover:bg-navy-700 transition-colors">
+                <i data-lucide="mail" class="h-4 w-4 text-maize-400"></i>
+                <span>schweitm@umich.edu</span>
+              </button>
+              <a href="https://www.linkedin.com/in/markiana-schweitzer/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-navy-600 bg-transparent px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-navy-800 transition-colors">
+                <i data-lucide="linkedin" class="h-4 w-4 text-maize-400"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Profile Summary Card -->
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl border border-navy-700 bg-navy-800/70 p-6 shadow-xl">
+              <div class="flex items-center justify-between border-b border-navy-700 pb-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-maize-400">Portfolio Snapshot</span>
+                <span class="rounded-md bg-navy-900 px-2.5 py-0.5 text-xs font-medium text-slate-300">Ann Arbor, MI / D.C.</span>
+              </div>
+              <dl class="mt-5 grid grid-cols-2 gap-4">
+                <div class="rounded-xl bg-navy-900/80 p-3.5 border border-navy-700/60">
+                  <dt class="text-xs text-slate-400">Featured Works</dt>
+                  <dd class="mt-1 text-2xl font-bold text-white">10</dd>
+                </div>
+                <div class="rounded-xl bg-navy-900/80 p-3.5 border border-navy-700/60">
+                  <dt class="text-xs text-slate-400">Financial Models</dt>
+                  <dd class="mt-1 text-2xl font-bold text-maize-400">2</dd>
+                </div>
+                <div class="rounded-xl bg-navy-900/80 p-3.5 border border-navy-700/60">
+                  <dt class="text-xs text-slate-400">Policy &amp; Econ Papers</dt>
+                  <dd class="mt-1 text-2xl font-bold text-white">7</dd>
+                </div>
+                <div class="rounded-xl bg-navy-900/80 p-3.5 border border-navy-700/60">
+                  <dt class="text-xs text-slate-400">Technical Tools</dt>
+                  <dd class="mt-1 text-2xl font-bold text-white">8</dd>
+                </div>
+              </dl>
+              <div class="mt-5 pt-4 border-t border-navy-700 text-xs text-slate-300 leading-relaxed">
+                Focus areas: energy and natural resources policy, regulatory oversight, investment optimization, and organizational finance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="border-b border-slate-200 bg-white py-14">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <!-- Photo Column -->
+          <div class="lg:col-span-4 flex flex-col items-center lg:items-start">
+            <div class="relative w-full max-w-[280px] aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-md">
+              <img
+                id="about-photo-img"
+                alt="Portrait of Markiana Schweitzer"
+                class="hidden h-full w-full object-cover"
+              />
+              <div id="about-photo-placeholder" class="flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
+                <div class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-maize-400/70 bg-navy-800 text-2xl font-bold tracking-tight text-maize-400">
+                  MS
+                </div>
+                <p class="mt-4 text-sm font-semibold text-white">Your Photo Here</p>
+                <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  Upload a file named <span class="font-mono text-maize-400">photo.jpg</span> to your GitHub repo to display it automatically.
+                </p>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <input id="about-photo-input" type="file" accept="image/*" class="hidden" />
+              <button id="about-photo-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy-900 hover:bg-slate-100 transition-colors">
+                <i data-lucide="image" class="h-3.5 w-3.5 text-navy-600"></i>
+                <span>Preview Photo</span>
+              </button>
+              <span class="text-[11px] text-slate-500">Test a headshot locally</span>
+            </div>
+          </div>
+
+          <!-- Blurb Column -->
+          <div class="lg:col-span-8">
+            <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">About Me</span>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Hi, I'm Markiana</h2>
+            <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p>
+                I am a graduating senior at the University of Michigan studying Economics and Political Science, and a U.S. Air Force veteran who supervised an avionics maintenance team on the B-52H platform. My background brings together technical problem-solving, quantitative analysis, and public policy.
+              </p>
+              <p>
+                Through internships on Capitol Hill with Rep. Debbie Dingell, at GM Financial, and at the U.S. Environmental Protection Agency, I have focused on turning complex financial and legislative data into clear, grounded decisions. On campus, I serve as Treasurer for Student Veterans of America at U-M and play with Michigan Women's Ultimate.
+              </p>
+            </div>
+            <div class="mt-6 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Education</span>
+                <span class="mt-1 block text-xs font-bold text-navy-900">University of Michigan (Dec 2026)</span>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Military Service</span>
+                <span class="mt-1 block text-xs font-bold text-navy-900">U.S. Air Force Veteran (B-52H)</span>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Policy Focus</span>
+                <span class="mt-1 block text-xs font-bold text-navy-900">Energy, Natural Resources &amp; Data</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- School Projects Directory -->
+    <section id="projects" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">Academic &amp; Campus Portfolio</span>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">School Projects</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            Filter by category or search by course code, topic, or method. Select any project to read the full brief and access the underlying file.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input
+            id="project-search"
+            type="search"
+            placeholder="Search courses, topics, tools..."
+            aria-label="Search school projects"
+            class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/20"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-filters" class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+        <button type="button" data-category="all" class="filter-btn rounded-full bg-navy-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors">
+          All Projects (10)
+        </button>
+        <button type="button" data-category="financial" class="filter-btn rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+          Financial Dashboards (2)
+        </button>
+        <button type="button" data-category="writing" class="filter-btn rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+          Policy &amp; Economics Writing (7)
+        </button>
+        <button type="button" data-category="leadership" class="filter-btn rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+          Student Leadership (1)
+        </button>
+      </div>
+
+      <!-- Results Count -->
+      <p id="projects-count" class="mt-4 text-xs font-medium text-slate-500">Showing 10 of 10 projects</p>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Empty State -->
+      <div id="projects-empty" class="hidden mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+        <p class="text-sm font-medium text-slate-700">No projects matched your search.</p>
+        <button id="reset-filters-btn" type="button" class="mt-3 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Interactive Financial Dashboards Section -->
+    <section id="dashboards" class="border-y border-slate-200 bg-white py-14">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">Interactive Data Models</span>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Financial Dashboards</h2>
+            <p class="mt-2 max-w-2xl text-sm text-slate-600">
+              Explore live visualizations built directly from my University of Michigan Excel and Google Sheets models.
+            </p>
+          </div>
+
+          <!-- Dashboard Switcher -->
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1 self-start">
+            <button id="tab-econ435" type="button" class="dash-tab rounded-md bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors">
+              ECON 435 Portfolio
+            </button>
+            <button id="tab-ultimate" type="button" class="dash-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:text-navy-900 transition-colors">
+              U-M Ultimate Budget
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: ECON 435 Investment Portfolio -->
+        <div id="panel-econ435" class="mt-8 space-y-6">
+          <div class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">ECON 435 Investment Project ($100M Portfolio Optimization)</h3>
+              <p class="mt-1 text-xs text-slate-600">
+                Team: Markiana Schweitzer, Andrew Richar, Parker Pfeffer, Madeleine Lauriault | 5-Year Monthly Returns (Jan 2021 to Mar 2026)
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white p-1 self-start">
+              <button id="mode-risky" type="button" class="alloc-btn rounded-md bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white">
+                Risky Equities ($60M)
+              </button>
+              <button id="mode-complete" type="button" class="alloc-btn rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-navy-900">
+                Complete w/ T-Bills ($100M)
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">Total Capital Modeled</span>
+              <p id="kpi-capital" class="mt-1 text-xl font-bold text-navy-900">$60.0M</p>
+              <span id="kpi-capital-sub" class="text-xs text-slate-500">Active equity allocation</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">Portfolio Beta</span>
+              <p id="kpi-beta" class="mt-1 text-xl font-bold text-navy-900">0.381</p>
+              <span id="kpi-beta-sub" class="text-xs text-slate-500">Risky equity portfolio beta</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">Q1 2026 Sharpe Ratio</span>
+              <p class="mt-1 text-xl font-bold text-emerald-700">+0.116</p>
+              <span class="text-xs text-slate-500">Historical Sharpe: 0.519</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">S&amp;P 500 Sharpe (Q1 2026)</span>
+              <p class="mt-1 text-xl font-bold text-rose-700">-0.526</p>
+              <span class="text-xs font-medium text-emerald-700">Outperformed benchmark</span>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <h4 id="alloc-chart-title" class="text-sm font-bold text-navy-900">Optimized Equity Weights ($60M Risky Portfolio)</h4>
+              <p class="mt-0.5 text-xs text-slate-500">Solver-derived weights across 8 candidate equities (TRI and KO weighted at 0%)</p>
+              <div class="relative mt-4 h-72">
+                <canvas id="econAllocationChart"></canvas>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <h4 class="text-sm font-bold text-navy-900">Risk-Adjusted Performance: Sharpe Ratio Comparison</h4>
+              <p class="mt-0.5 text-xs text-slate-500">Portfolio historical and Q1 2026 (Jan to Mar) Sharpe ratios vs. S&amp;P 500</p>
+              <div class="relative mt-4 h-72">
+                <canvas id="econSharpeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Holdings Table -->
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div class="border-b border-slate-200 bg-slate-50 px-5 py-3 flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Selected Equity Holdings &amp; Market Performance</h4>
+              <a href="https://drive.google.com/file/d/1aXGns36ocEB2V7A5cBetOS6bZ1_pR2w2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-navy-700 hover:text-navy-900">
+                <span>Open Workbook</span>
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+              </a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Security</th>
+                    <th class="px-4 py-3 font-semibold">Ticker</th>
+                    <th class="px-4 py-3 font-semibold text-right">Weight</th>
+                    <th class="px-4 py-3 font-semibold text-right">Allocation ($)</th>
+                    <th class="px-4 py-3 font-semibold text-right">Beta</th>
+                    <th class="px-4 py-3 font-semibold text-right">01/02/26</th>
+                    <th class="px-4 py-3 font-semibold text-right">03/30/26</th>
+                  </tr>
+                </thead>
+                <tbody id="econ-holdings-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: U-M Women's Ultimate Financial Dashboard -->
+        <div id="panel-ultimate" class="hidden mt-8 space-y-6">
+          <div class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">U-M Women's Ultimate (Flywheel &amp; Bfly) 2025-26 Financial Tracker</h3>
+              <p class="mt-1 text-xs text-slate-600">
+                Dynamic multi-tab club sports workbook tracking tournament expenses, SOAS/SOFC allocations, Giving Blue Day donations, and per-player dues reduction.
+              </p>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/1n1G1uIH4cUPkEnB0FDmPZH7cWM1Lk5c7HxyWolwFibE/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-navy-900 hover:bg-slate-100 self-start">
+              <span>Open Google Sheet</span>
+              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">Combined Season Budgets</span>
+              <p class="mt-1 text-xl font-bold text-navy-900">$33,372</p>
+              <span class="text-xs text-slate-500">Flywheel $24.6K | Bfly $8.8K</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">SOFC University Funding</span>
+              <p class="mt-1 text-xl font-bold text-navy-900">$14,894</p>
+              <span class="text-xs text-slate-500">F25 $3,644 | W26 $11,250</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">Total FY25-26 Donations</span>
+              <p class="mt-1 text-xl font-bold text-emerald-700">$22,128</p>
+              <span class="text-xs text-slate-500">$16,580 from Giving Blue Day</span>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <span class="text-xs font-medium text-slate-500">W26 Endowment Balance</span>
+              <p class="mt-1 text-xl font-bold text-navy-900">$153,714</p>
+              <span class="text-xs text-slate-500">Tracked separately from dues</span>
+            </div>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <h4 class="text-sm font-bold text-navy-900">Per-Player Dues Reduction: Gross vs. Final Net Cost</h4>
+              <p class="mt-0.5 text-xs text-slate-500">SOFC allocations and fundraising cut player costs by over 86% across both rosters</p>
+              <div class="relative mt-4 h-72">
+                <canvas id="ultimateDuesChart"></canvas>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-navy-900">Key Model Mechanics</h4>
+                <ul class="mt-4 space-y-3 text-xs text-slate-600 leading-relaxed">
+                  <li class="flex gap-2.5">
+                    <i data-lucide="check" class="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span><strong>Automated Dues Formulas:</strong> Dynamically computes per-player dues by combining semester tournament costs and shared miscellaneous expenses divided by active roster size (24-26 Flywheel, 22 Bfly).</span>
+                  </li>
+                  <li class="flex gap-2.5">
+                    <i data-lucide="check" class="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span><strong>Proportional SOFC Offsets:</strong> Splits university funding by expense share (74.9% Flywheel / 25.1% Bfly in Fall 2025; 70.5% / 29.5% in Winter 2026) to keep dues equitable.</span>
+                  </li>
+                  <li class="flex gap-2.5">
+                    <i data-lucide="check" class="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span><strong>Flywheel Cost Impact:</strong> Reduced full-year per-player burden from $961.09 gross down to $130.43 net ($67.79 Fall + $62.64 Winter).</span>
+                  </li>
+                  <li class="flex gap-2.5">
+                    <i data-lucide="check" class="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span><strong>Bfly Cost Impact:</strong> Reduced full-year per-player burden from $448.34 gross down to $53.80 net ($22.78 Fall + $31.03 Winter).</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-5 rounded-lg bg-maize-100/80 border border-maize-500/30 p-3.5 text-xs text-navy-900">
+                <strong>Audit Control:</strong> Includes a read-only executive summary tab with live links to Club Sports gift and agency accounts plus SOAS reimbursement ticket numbers.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Writing Samples Shelf -->
+    <section id="writing" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">Research &amp; Policy Analysis</span>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Academic Writing Samples</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            Selected essays, policy memos, and empirical analyses spanning regulatory economics, data privacy, political psychology, and environmental policy.
+          </p>
+        </div>
+
+        <div id="writing-filters" class="flex flex-wrap gap-1.5">
+          <button type="button" data-disc="all" class="writing-filter-btn rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white">All (7)</button>
+          <button type="button" data-disc="Economics" class="writing-filter-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">Economics (3)</button>
+          <button type="button" data-disc="Political Science" class="writing-filter-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">Political Science (2)</button>
+          <button type="button" data-disc="Global &amp; Culture" class="writing-filter-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">Global &amp; Culture (2)</button>
+        </div>
+      </div>
+
+      <div id="writing-list" class="mt-6 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white"></div>
+    </section>
+
+    <!-- Experience, Leadership & Skills -->
+    <section id="experience" class="border-t border-slate-200 bg-white py-14">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <!-- Experience Timeline -->
+          <div class="lg:col-span-7">
+            <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">Background</span>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Experience &amp; Service</h2>
+
+            <div class="mt-6 space-y-6 border-l-2 border-slate-200 pl-6">
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-maize-500 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">Legislative Intern, Office of Rep. Debbie Dingell (MI-06)</h3>
+                  <span class="text-xs font-medium text-slate-500">Aug 2026 to Dec 2026</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Supported policy tracking for the House Committee on Energy and Commerce, evaluated 119th Congress legislative outcomes, and built Google Apps Script automation to categorize constituent campaign mail.
+                </p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-navy-800 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">Consumer Risk Intern, GM Financial</h3>
+                  <span class="text-xs font-medium text-slate-500">May 2025 to Aug 2025</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Conducted consumer credit risk analysis and reporting using SAS and Excel to evaluate portfolio trends and lending performance.
+                </p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-navy-800 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">Federal Pathways Intern, U.S. EPA (OLEM)</h3>
+                  <span class="text-xs font-medium text-slate-500">May 2024 to Aug 2024</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Built operational dashboards and workflow automations using Microsoft Power Automate for the Office of Land and Emergency Management.
+                </p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-navy-800 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">Treasurer, Student Veterans of America at U-M (SVAUM)</h3>
+                  <span class="text-xs font-medium text-slate-500">University of Michigan</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Managed chapter SOAS budgets, member reimbursements, corporate sponsorship reporting (Shell, Ford, Northrop Grumman, IBM), and annual Benefit Dinner fundraising supporting Fisher House Michigan.
+                </p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-slate-400 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="text-sm font-bold text-navy-900">Avionics Technician (B-52H), United States Air Force</h3>
+                  <span class="text-xs font-medium text-slate-500">Veteran</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">
+                  Supervised an avionics maintenance team on the B-52H platform, maintaining complex aircraft systems under strict safety and readiness standards.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Skills & Education -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-navy-600">Capabilities</span>
+              <h2 class="mt-1 text-2xl font-bold tracking-tight text-navy-900">Technical Toolkit</h2>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Data &amp; Econometrics</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">Python</span>
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">SQL</span>
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">SAS</span>
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">Stata</span>
+              </div>
+
+              <h3 class="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">Financial Modeling &amp; Automation</h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">Microsoft Excel</span>
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">Google Sheets</span>
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">Google Apps Script</span>
+                <span class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900">Power Automate</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-navy-900/10 bg-navy-900 p-5 text-white">
+              <div class="flex items-center gap-2.5 text-maize-400">
+                <i data-lucide="award" class="h-5 w-5"></i>
+                <h3 class="text-sm font-bold text-white">Education</h3>
+              </div>
+              <p class="mt-2.5 text-sm font-semibold">University of Michigan, Ann Arbor</p>
+              <p class="mt-1 text-xs text-slate-300">B.A. in Economics and Political Science</p>
+              <p class="mt-1 text-xs text-maize-400 font-medium">Expected Graduation: December 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-navy-950 py-14 text-white">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-maize-400">Get in Touch</span>
+            <h2 class="mt-1 text-2xl font-bold tracking-tight text-white">Connect for Policy &amp; Analytics Roles</h2>
+            <p class="mt-2 max-w-xl text-sm text-slate-300">
+              Available for full-time opportunities starting December 2026 in public policy, energy and natural resources, and quantitative economic analysis.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button id="footer-copy-email" type="button" class="inline-flex items-center gap-2 rounded-lg bg-maize-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-maize-400 transition-colors">
+              <i data-lucide="copy" class="h-4 w-4"></i>
+              <span>Copy schweitm@umich.edu</span>
+            </button>
+            <a href="https://www.linkedin.com/in/markiana-schweitzer/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-navy-700 bg-navy-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-navy-800 transition-colors">
+              <i data-lucide="linkedin" class="h-4 w-4 text-maize-400"></i>
+              <span>LinkedIn Profile</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-10 border-t border-navy-800 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400">
+          <span>Markiana Schweitzer Portfolio</span>
+          <span>University of Michigan | B.A. Economics &amp; Political Science</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-slate-200">
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
+        <div>
+          <span id="modal-badge" class="inline-block rounded-full bg-maize-100 px-2.5 py-0.5 text-xs font-semibold text-navy-900">Category</span>
+          <h3 id="modal-title" class="mt-1.5 text-lg font-bold text-navy-900">Project Title</h3>
+          <p id="modal-meta" class="text-xs text-slate-500">Course | Date</p>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="px-6 py-5 space-y-5">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Overview</h4>
+          <p id="modal-summary" class="mt-1.5 text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Key Findings &amp; Methodology</h4>
+          <ul id="modal-highlights" class="mt-2 space-y-2 text-sm text-slate-700"></ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Tools &amp; Concepts</h4>
+          <div id="modal-tags" class="mt-2 flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-3.5">
+        <button id="modal-dash-btn" type="button" class="hidden inline-flex items-center gap-1.5 rounded-lg border border-navy-900 px-4 py-2 text-xs font-semibold text-navy-900 hover:bg-navy-900 hover:text-white transition-colors">
+          <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+          <span>View Interactive Chart</span>
+        </button>
+        <a id="modal-link" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800 transition-colors">
+          <span>Open Source File</span>
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Grounded School Projects Data (Strictly excluding "Meeting Memos (dont upload this)")
+    const PROJECTS = [
+      {
+        id: 'econ435',
+        title: 'ECON 435 Investment Portfolio Optimization',
+        category: 'financial',
+        categoryLabel: 'Financial Dashboard',
+        discipline: 'Economics',
+        course: 'ECON 435 | Financial Economics',
+        date: 'Winter 2026',
+        metric: 'Q1 Sharpe +0.116 vs. S&P -0.526',
+        summary: 'Built a $100M multi-asset investment model ($60M optimized risky equity portfolio and $40M risk-free T-Bills) using 5 years of monthly return data from January 2021 through March 2026.',
+        highlights: [
+          'Evaluated 8 candidate equities (TRI, BA, KO, TSM, LLY, XOM, HSBA, AMZN) via variance-covariance, correlation, excess return, and Excel Solver optimization.',
+          'Achieved a low-volatility complete portfolio beta of 0.229 (0.381 across the $60M risky equity sleeve) weighted primarily in HSBA (40.4%), LLY (37.5%), and XOM (12.7%).',
+          'Outperformed the S&P 500 during the Jan-Mar 2026 evaluation window with a +0.116 Sharpe ratio compared to -0.526 for the benchmark (0.519 historical Sharpe).'
+        ],
+        tags: ['Excel Solver', 'Portfolio Theory', 'CAPM Beta', 'Sharpe Ratio', 'ANOVA'],
+        driveUrl: 'https://drive.google.com/file/d/1aXGns36ocEB2V7A5cBetOS6bZ1_pR2w2/view?usp=drivesdk',
+        dashboardTab: 'econ435'
+      },
+      {
+        id: 'ultimate-budget',
+        title: 'U-M Women\'s Ultimate 2025-26 Financial Dashboard',
+        category: 'financial',
+        categoryLabel: 'Financial Dashboard',
+        discipline: 'Finance',
+        course: 'Club Sports Financial Operations',
+        date: '2025 to 2026',
+        metric: '86%+ Per-Player Dues Reduction',
+        summary: 'Designed a dynamic multi-tab Google Sheets budget tracker for University of Michigan Women\'s Ultimate (Flywheel and Bfly) managing $33,372 in tournament budgets, university funding, and donations.',
+        highlights: [
+          'Automated per-player dues estimates across Fall 2025 and Winter 2026 rosters (24-26 Flywheel, 22 Bfly) linked to tournament bid fees, hotels, travel, and SOAS tickets.',
+          'Modeled proportional SOFC funding ($14,893.72 total) and donor offsets ($22,127.50 total, including $16,580 from Giving Blue Day) alongside a $153,714 endowment balance.',
+          'Reduced Flywheel annual player dues from $961.09 gross to $130.43 net, and Bfly dues from $448.34 gross to $53.80 net.'
+        ],
+        tags: ['Google Sheets', 'Budget Modeling', 'SOAS / SOFC', 'Financial Controls'],
+        driveUrl: 'https://docs.google.com/spreadsheets/d/1n1G1uIH4cUPkEnB0FDmPZH7cWM1Lk5c7HxyWolwFibE/edit?usp=drivesdk',
+        dashboardTab: 'ultimate'
+      },
+      {
+        id: 'sva-treasurer',
+        title: 'Student Veterans of America (SVAUM) Financial Stewardship',
+        category: 'leadership',
+        categoryLabel: 'Student Leadership',
+        discipline: 'Leadership',
+        course: 'Treasurer, SVAUM Chapter',
+        date: '2023 to 2025',
+        metric: 'Fisher House MI Benefit Dinner',
+        summary: 'Led treasury operations, reimbursement tracking, corporate sponsor stewardship, and annual Benefit Dinner fundraising for the University of Michigan chapter of Student Veterans of America.',
+        highlights: [
+          'Authored donor and silent auction outreach for the annual Benefit Dinner at the Michigan Union supporting Fisher House Michigan (lodging for families of veterans at the Ann Arbor VA hospital).',
+          'Managed the chapter SOAS account and itemized member reimbursement ledger across weekly meetings, community events, and student veteran outreach.',
+          'Maintained sponsor reporting and evaluation metrics for corporate partners including Shell, Ford, Northrop Grumman, IBM, and Collins Aerospace.'
+        ],
+        tags: ['Nonprofit Finance', 'Fundraising', 'Sponsor Reporting', 'SOAS Ledger'],
+        driveUrl: 'https://drive.google.com/drive/folders/1FW5c6BEBxw1KMP6mU9qR5rSsvxjB3Aj6'
+      },
+      {
+        id: 'global-air-pollution',
+        title: 'Air Pollution & Gender-Based Violence: Global Policy Report',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Global & Culture',
+        course: 'Global Issue Policy Report',
+        date: '2026',
+        metric: '3-Region Case Study & Timeline',
+        summary: 'Comprehensive global policy report examining how fine particulate matter (PM2.5) and ozone (O3) act as threat multipliers for gender-based violence and erode democratic participation.',
+        highlights: [
+          'Synthesized empirical evidence across developed nations (United States), developing nations (India), and armed conflict zones where infrastructure destruction magnifies pollution exposure.',
+          'Evaluated policy gaps in environmental monitoring and legal accountability through the lens of rule of law, institutional trust, and equal democratic participation.',
+          'Proposed a phased intervention timeline spanning 0-6 month regulatory actions and 5-15 year research and institutional reforms.'
+        ],
+        tags: ['Environmental Policy', 'PM2.5 & Ozone', 'Democracy', 'Policy Design'],
+        driveUrl: 'https://docs.google.com/document/d/1s68BUkKoFWfwuk3LMaPBTZa17AS7Z6PuzO00N2lYgHc/edit?usp=drivesdk'
+      },
+      {
+        id: 'regulatory-capture',
+        title: 'Dangers of Regulatory Capture: FAA Oversight & Boeing 737 MAX',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Political Science',
+        course: 'POLSCI 111 | American Politics',
+        date: 'March 2024',
+        metric: 'ODA Certification Case Study',
+        summary: 'Analytical essay examining how the FAA\'s 2005 Organizational Designation Authorization (ODA) program created regulatory capture over Boeing\'s 737 MAX certification process.',
+        highlights: [
+          'Traced how delegating internal certification authority to Boeing engineers reduced independent FAA oversight of the MCAS flight control system.',
+          'Connected weak regulatory independence and industry lobbying pressure to the Lion Air Flight 610 (189 fatalities) and Ethiopian Airlines Flight 302 (157 fatalities) crashes.',
+          'Demonstrated how fiscal constraints and agency-industry alignment undermine public safety mandates.'
+        ],
+        tags: ['Regulatory Capture', 'Aviation Policy', 'FAA ODA', 'Public Oversight'],
+        driveUrl: 'https://drive.google.com/file/d/1bLp-argretxH6nE9kRPq3-hZaX8K4N44/view?usp=drivesdk'
+      },
+      {
+        id: 'econ427-tariffs',
+        title: 'Tariff Revenue, Economic Hardship & Crime: School Reinvestment',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Economics',
+        course: 'ECON 427 | Economics of Crime',
+        date: 'December 2025',
+        metric: 'Empirical Policy Memo & Essay',
+        summary: 'Policy memorandum and empirical economic analysis evaluating whether reinvesting federal tariff revenue into public schools can offset crime increases driven by inflation and supply-chain job losses.',
+        highlights: [
+          'Applied Becker\'s economic model of crime alongside Deshpande & Mueller-Smith (2022) on income loss and Raphael & Winter-Ebmer (2001), which found a 1% unemployment drop aligns with a 5% drop in property crime.',
+          'Evaluated youth labor market findings (Heller) and Deming (2011), showing improved school quality lowers long-term adult arrest and incarceration rates for high-risk students.',
+          'Concluded that targeted public school investments in disadvantaged communities can partially offset short-term economic crime pressures over the long run.'
+        ],
+        tags: ['Economics of Crime', 'Tariffs', 'Causal Inference', 'Policy Memo'],
+        driveUrl: 'https://drive.google.com/file/d/1uQaMwvF7rwlDTWUO4EKAD_iU7Fefj0b7/view?usp=drivesdk'
+      },
+      {
+        id: 'polsci389-dei',
+        title: 'DEI Policy & National Security: Intergroup Threat Theory Analysis',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Political Science',
+        course: 'POLSCI 389 | Political Psychology',
+        date: 'November 2025',
+        metric: 'Political Psychology Analysis',
+        summary: 'Political psychology paper applying Intergroup Threat Theory to analyze Executive Order 14173 and the framing of military diversity, equity, and inclusion policies as national security threats.',
+        highlights: [
+          'Contrasted political rhetoric surrounding military readiness and fitness standards with force demographics (women comprise under 20% of the military and under 1% of combat roles).',
+          'Applied Intergroup Threat Theory (Iyer 2022; Brief et al. 2005) to explain how perceived status threats within historically male-dominated institutions drive institutional backlash.',
+          'Examined the tension between merit-based framing and equal evaluation standards in defense personnel policy.'
+        ],
+        tags: ['Political Psychology', 'Intergroup Threat Theory', 'Defense Policy'],
+        driveUrl: 'https://drive.google.com/file/d/1f799yQrhauX_-uBFQvGBYkQBxOIe3D_d/view?usp=drivesdk'
+      },
+      {
+        id: 'econ396-privacy',
+        title: 'Privacy and Abortion Rights: Economic Data & Fourth Amendment',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Economics',
+        course: 'ECON 396 | Origins & Use of Economic Data',
+        date: 'April 2024',
+        metric: 'Data Governance & Law',
+        summary: 'Research paper analyzing post-Dobbs digital privacy risks, third-party data broker loopholes, and federal legislative efforts to protect personal health and financial data.',
+        highlights: [
+          'Examined how health-tracking applications (citing FTC scrutiny of Flo), geolocation logs, and third-party data brokers expose sensitive consumer data to law enforcement.',
+          'Analyzed Congressional Research Service findings on Fourth Amendment third-party doctrine loopholes alongside Gramm-Leach-Bliley Act (GLBA) and RFPA financial subpoena mechanisms.',
+          'Reviewed federal legislative responses including the My Body, My Data Act and the Fourth Amendment Is Not For Sale Act.'
+        ],
+        tags: ['Data Privacy', 'Fourth Amendment', 'Consumer Data', 'Legislation'],
+        driveUrl: 'https://drive.google.com/file/d/1i1ecktu24jpv4COs-AoHq1Kytqukv-TR/view?usp=drivesdk'
+      },
+      {
+        id: 'stats-canada',
+        title: 'Statistics Canada: Institutional History & Data Governance',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Economics',
+        course: 'ECON 396 | Economic Data Institutions',
+        date: '2024',
+        metric: '350-Year Statistical Evolution',
+        summary: 'Historical and institutional review tracing Canada\'s national statistical agency from the 1666 census to modern challenges in privacy, public trust, and pandemic data collection.',
+        highlights: [
+          'Documented early census milestones from Jean Talon\'s 1666 enumeration and the 1851/1871 censuses under Dr. J.C. Tache to the centralized Statistics Act of 1918 and Dominion Bureau of Statistics.',
+          'Highlighted recurring governance issues including public skepticism over taxation, reporting accuracy, and preserving institutional independence.',
+          'Connected historical census capacity to modern demographic tracking across 450+ cultural groups and COVID-19 response demands.'
+        ],
+        tags: ['National Statistics', 'Census History', 'Public Trust', 'Data Governance'],
+        driveUrl: 'https://drive.google.com/file/d/18fce2kZ0JCxuH_BhAsQC6IfFwLAd-aVg/view?usp=drivesdk'
+      },
+      {
+        id: 'great-gatsby',
+        title: 'The Great Gatsby & the Illusion of the Self-Made American Dream',
+        category: 'writing',
+        categoryLabel: 'Policy & Econ Writing',
+        discipline: 'Global & Culture',
+        course: 'AMCULT 225 | American Culture',
+        date: 'May 2023',
+        metric: 'Literary & Historical Analysis',
+        summary: 'Critical essay examining F. Scott Fitzgerald\'s critique of the 1920s American Dream through the contrasting arcs of Jay Gatsby, Daisy Buchanan, and Nick Carraway.',
+        highlights: [
+          'Analyzed how Prohibition-era bootlegging and social stratification exposed the gap between idealized self-made upward mobility and the reality of inherited wealth.',
+          'Examined James Gatz\'s reinvention into Jay Gatsby as a study in material ambition, facade, and moral disillusionment.',
+          'Grounded close textual analysis in 1920s American socioeconomic history.'
+        ],
+        tags: ['American Culture', 'Socioeconomic History', 'Critical Writing'],
+        driveUrl: 'https://drive.google.com/file/d/1w3EwN1dWdHQ6e0IEon5wmlFytljs0twY/view?usp=drivesdk'
+      }
+    ];
+
+    // ECON 435 Holdings Data (Verified from Excel Workbook)
+    const ECON_HOLDINGS = [
+      { name: 'HSBC Holdings', ticker: 'HSBA', weight: 40.40, dollars: 24242374, beta: 0.186, p1: 1191.80, p2: 1212.00 },
+      { name: 'Eli Lilly & Co.', ticker: 'LLY', weight: 37.53, dollars: 22519828, beta: 0.366, p1: 1080.36, p2: 886.63 },
+      { name: 'Exxon Mobil Corp.', ticker: 'XOM', weight: 12.69, dollars: 7612075, beta: 0.356, p1: 122.65, p2: 171.47 },
+      { name: 'TSMC', ticker: 'TSM', weight: 4.26, dollars: 2556333, beta: 1.392, p1: 319.61, p2: 316.50 },
+      { name: 'Boeing Co.', ticker: 'BA', weight: 2.63, dollars: 1578509, beta: 1.113, p1: 227.77, p2: 189.21 },
+      { name: 'Amazon.com Inc.', ticker: 'AMZN', weight: 2.48, dollars: 1490881, beta: 1.416, p1: 303.31, p2: 349.94 },
+      { name: 'Thomson Reuters', ticker: 'TRI', weight: 0.00, dollars: 0, beta: 0.747, p1: 126.36, p2: 91.09 },
+      { name: 'Coca-Cola Co.', ticker: 'KO', weight: 0.00, dollars: 0, beta: 0.303, p1: 69.12, p2: 76.27 }
+    ];
+
+    // State
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeDiscipline = 'all';
+    let econMode = 'risky';
+    let econAllocChart = null;
+    let econSharpeChart = null;
+    let ultimateDuesChart = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'schweitm@umich.edu';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Copied schweitm@umich.edu to clipboard');
+        }).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied schweitm@umich.edu to clipboard');
+      } catch (e) {
+        showToast('Email: schweitm@umich.edu');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getBadgeClasses(cat) {
+      if (cat === 'financial') return 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+      if (cat === 'leadership') return 'bg-maize-100 text-navy-900 border border-maize-500/30';
+      return 'bg-slate-100 text-navy-800 border border-slate-200';
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const empty = document.getElementById('projects-empty');
+      const countEl = document.getElementById('projects-count');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PROJECTS.filter((p) => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = [p.title, p.course, p.summary, p.metric, ...p.tags].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} projects`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => `
+        <article class="card-hover flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${getBadgeClasses(p.category)}">
+                ${p.categoryLabel}
+              </span>
+              <span class="text-[11px] font-medium text-slate-400">${p.date}</span>
+            </div>
+            <h3 class="mt-3 text-base font-bold text-navy-900 leading-snug">${p.title}</h3>
+            <p class="mt-1 text-xs font-medium text-navy-600">${p.course}</p>
+            <p class="mt-2.5 text-xs text-slate-600 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700">${p.metric}</span>
+              <button type="button" data-project-id="${p.id}" class="open-project-btn inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-navy-600 transition-colors">
+                <span>Read Brief</span>
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderWritingList() {
+      const container = document.getElementById('writing-list');
+      const papers = PROJECTS.filter((p) => p.category === 'writing' && (activeDiscipline === 'all' || p.discipline === activeDiscipline));
+
+      container.innerHTML = papers.map((p) => `
+        <div class="flex flex-col gap-3 p-5 hover:bg-slate-50 transition-colors sm:flex-row sm:items-center sm:justify-between">
+          <div class="max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold text-navy-700">${p.course}</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-slate-500">${p.date}</span>
+              <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">${p.discipline}</span>
+            </div>
+            <h3 class="mt-1 text-sm font-bold text-navy-900">${p.title}</h3>
+            <p class="mt-1 text-xs text-slate-600 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-project-id="${p.id}" class="open-project-btn rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-navy-900 hover:bg-navy-900 hover:text-white transition-colors">
+              Read Brief
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find((item) => item.id === projectId);
+      if (!p) return;
+
+      document.getElementById('modal-badge').textContent = p.categoryLabel;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-meta').textContent = `${p.course}  |  ${p.date}`;
+      document.getElementById('modal-summary').textContent = p.summary;
+      document.getElementById('modal-highlights').innerHTML = p.highlights.map((h) => `
+        <li class="flex gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-maize-500 shrink-0"></span>
+          <span>${h}</span>
+        </li>
+      `).join('');
+      document.getElementById('modal-tags').innerHTML = p.tags.map((t) => `
+        <span class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">${t}</span>
+      `).join('');
+      document.getElementById('modal-link').href = p.driveUrl;
+
+      const dashBtn = document.getElementById('modal-dash-btn');
+      if (p.dashboardTab) {
+        dashBtn.classList.remove('hidden');
+        dashBtn.classList.add('inline-flex');
+        dashBtn.dataset.targetTab = p.dashboardTab;
+      } else {
+        dashBtn.classList.add('hidden');
+        dashBtn.classList.remove('inline-flex');
+      }
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderHoldingsTable() {
+      const tbody = document.getElementById('econ-holdings-body');
+      tbody.innerHTML = ECON_HOLDINGS.map((h) => {
+        const diff = h.p2 - h.p1;
+        const pct = h.p1 > 0 ? ((diff / h.p1) * 100).toFixed(1) : '0.0';
+        const priceClass = diff >= 0 ? 'text-emerald-700' : 'text-rose-700';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 font-medium text-navy-900">${h.name}</td>
+            <td class="px-4 py-2.5 font-mono font-semibold text-slate-600">${h.ticker}</td>
+            <td class="px-4 py-2.5 text-right font-semibold">${h.weight.toFixed(2)}%</td>
+            <td class="px-4 py-2.5 text-right">$${h.dollars.toLocaleString('en-US')}</td>
+            <td class="px-4 py-2.5 text-right">${h.beta.toFixed(3)}</td>
+            <td class="px-4 py-2.5 text-right">$${h.p1.toFixed(2)}</td>
+            <td class="px-4 py-2.5 text-right font-medium ${priceClass}">$${h.p2.toFixed(2)} (${diff >= 0 ? '+' : ''}${pct}%)</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderEconCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const allocCanvas = document.getElementById('econAllocationChart');
+      if (econAllocChart) econAllocChart.destroy();
+
+      let labels, values, colors;
+      if (econMode === 'risky') {
+        labels = ['HSBA (40.4%)', 'LLY (37.5%)', 'XOM (12.7%)', 'TSM (4.3%)', 'BA (2.6%)', 'AMZN (2.5%)'];
+        values = [40.40, 37.53, 12.69, 4.26, 2.63, 2.48];
+        colors = ['#0B1F3A', '#1D4173', '#C59B27', '#3B82F6', '#64748B', '#0EA5E9'];
+        document.getElementById('alloc-chart-title').textContent = 'Optimized Equity Weights ($60M Risky Portfolio)';
+        document.getElementById('kpi-capital').textContent = '$60.0M';
+        document.getElementById('kpi-capital-sub').textContent = 'Active equity allocation';
+        document.getElementById('kpi-beta').textContent = '0.381';
+        document.getElementById('kpi-beta-sub').textContent = 'Risky equity portfolio beta';
+      } else {
+        labels = ['Risk-Free T-Bills (40.0%)', 'HSBA (24.2%)', 'LLY (22.5%)', 'XOM (7.6%)', 'TSM (2.6%)', 'BA (1.6%)', 'AMZN (1.5%)'];
+        values = [40.00, 24.24, 22.52, 7.61, 2.56, 1.58, 1.49];
+        colors = ['#0F766E', '#0B1F3A', '#1D4173', '#C59B27', '#3B82F6', '#64748B', '#0EA5E9'];
+        document.getElementById('alloc-chart-title').textContent = 'Complete Portfolio Allocation ($60M Equities + $40M T-Bills)';
+        document.getElementById('kpi-capital').textContent = '$100.0M';
+        document.getElementById('kpi-capital-sub').textContent = '$60M equities + $40M T-Bills';
+        document.getElementById('kpi-beta').textContent = '0.229';
+        document.getElementById('kpi-beta-sub').textContent = 'Complete portfolio beta';
+      }
+
+      econAllocChart = new Chart(allocCanvas, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: values,
+            backgroundColor: colors,
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { boxWidth: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.parsed.toFixed(2)}%`
+              }
+            }
+          }
+        }
+      });
+
+      const sharpeCanvas = document.getElementById('econSharpeChart');
+      if (econSharpeChart) econSharpeChart.destroy();
+      econSharpeChart = new Chart(sharpeCanvas, {
+        type: 'bar',
+        data: {
+          labels: ['Portfolio (Historical)', 'Portfolio (Jan-Mar 2026)', 'S&P 500 (Jan-Mar 2026)'],
+          datasets: [{
+            label: 'Sharpe Ratio',
+            data: [0.519, 0.116, -0.526],
+            backgroundColor: ['#0B1F3A', '#059669', '#BE123C'],
+            borderRadius: 6,
+            maxBarThickness: 56
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              suggestedMin: -0.7,
+              suggestedMax: 0.7,
+              grid: { color: '#E2E8F0' },
+              ticks: { font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderUltimateChart() {
+      if (typeof Chart === 'undefined') return;
+      const canvas = document.getElementById('ultimateDuesChart');
+      if (ultimateDuesChart) ultimateDuesChart.destroy();
+
+      ultimateDuesChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Flywheel (A-Team)', 'Bfly (B-Team)'],
+          datasets: [
+            {
+              label: 'Gross Dues / Player',
+              data: [961.09, 448.34],
+              backgroundColor: '#94A3B8',
+              borderRadius: 6,
+              maxBarThickness: 48
+            },
+            {
+              label: 'Final Net Dues (After SOFC & Fundraising)',
+              data: [130.43, 53.80],
+              backgroundColor: '#0B1F3A',
+              borderRadius: 6,
+              maxBarThickness: 48
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#E2E8F0' },
+              ticks: {
+                font: { size: 11 },
+                callback: (v) => '$' + v
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 12 } }
+            }
+          }
+        }
+      });
+    }
+
+    function switchDashboardTab(tab) {
+      const econPanel = document.getElementById('panel-econ435');
+      const ultPanel = document.getElementById('panel-ultimate');
+      const econBtn = document.getElementById('tab-econ435');
+      const ultBtn = document.getElementById('tab-ultimate');
+
+      if (tab === 'econ435') {
+        econPanel.classList.remove('hidden');
+        ultPanel.classList.add('hidden');
+        econBtn.className = 'dash-tab rounded-md bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors';
+        ultBtn.className = 'dash-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:text-navy-900 transition-colors';
+        renderEconCharts();
+      } else {
+        econPanel.classList.add('hidden');
+        ultPanel.classList.remove('hidden');
+        ultBtn.className = 'dash-tab rounded-md bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors';
+        econBtn.className = 'dash-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:text-navy-900 transition-colors';
+        renderUltimateChart();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+      renderWritingList();
+      renderHoldingsTable();
+      renderEconCharts();
+      if (window.lucide) lucide.createIcons();
+
+      // About Me photo auto-loader (loads photo.jpg from GitHub Pages repo if present) & local preview
+      const aboutPhotoImg = document.getElementById('about-photo-img');
+      const aboutPhotoPlaceholder = document.getElementById('about-photo-placeholder');
+      const aboutPhotoInput = document.getElementById('about-photo-input');
+      const aboutPhotoBtn = document.getElementById('about-photo-btn');
+
+      if (aboutPhotoImg && aboutPhotoPlaceholder) {
+        aboutPhotoImg.addEventListener('load', () => {
+          aboutPhotoImg.classList.remove('hidden');
+          aboutPhotoPlaceholder.classList.add('hidden');
+        });
+        aboutPhotoImg.addEventListener('error', () => {
+          aboutPhotoImg.classList.add('hidden');
+          aboutPhotoPlaceholder.classList.remove('hidden');
+        });
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          aboutPhotoImg.src = 'photo.jpg';
+        }
+      }
+
+      if (aboutPhotoBtn && aboutPhotoInput) {
+        aboutPhotoBtn.addEventListener('click', () => aboutPhotoInput.click());
+        aboutPhotoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            aboutPhotoImg.src = ev.target.result;
+            showToast('Photo preview loaded');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Copy email buttons
+      document.getElementById('hero-copy-email').addEventListener('click', copyEmail);
+      document.getElementById('footer-copy-email').addEventListener('click', copyEmail);
+
+      // Category filter buttons
+      document.getElementById('category-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors';
+        });
+        btn.className = 'filter-btn rounded-full bg-navy-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors';
+        renderProjects();
+      });
+
+      // Search input
+      const searchInput = document.getElementById('project-search');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProjects();
+      });
+
+      // Reset filters
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        activeCategory = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const isAll = b.dataset.category === 'all';
+          b.className = isAll
+            ? 'filter-btn rounded-full bg-navy-900 px-4 py-1.5 text-xs font-semibold text-white transition-colors'
+            : 'filter-btn rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors';
+        });
+        renderProjects();
+      });
+
+      // Writing discipline filters
+      document.getElementById('writing-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.writing-filter-btn');
+        if (!btn) return;
+        activeDiscipline = btn.dataset.disc;
+        document.querySelectorAll('.writing-filter-btn').forEach((b) => {
+          b.className = 'writing-filter-btn rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100';
+        });
+        btn.className = 'writing-filter-btn rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white';
+        renderWritingList();
+      });
+
+      // Delegate project modal opening
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.open-project-btn');
+        if (btn) {
+          openProjectModal(btn.dataset.projectId);
+        }
+      });
+
+      // Modal close handlers
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      // Jump to interactive dashboard from modal
+      document.getElementById('modal-dash-btn').addEventListener('click', (e) => {
+        const targetTab = e.currentTarget.dataset.targetTab;
+        closeProjectModal();
+        if (targetTab) switchDashboardTab(targetTab);
+        document.getElementById('dashboards').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Dashboard tabs
+      document.getElementById('tab-econ435').addEventListener('click', () => switchDashboardTab('econ435'));
+      document.getElementById('tab-ultimate').addEventListener('click', () => switchDashboardTab('ultimate'));
+
+      // ECON 435 allocation mode toggle
+      document.getElementById('mode-risky').addEventListener('click', () => {
+        econMode = 'risky';
+        document.getElementById('mode-risky').className = 'alloc-btn rounded-md bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white';
+        document.getElementById('mode-complete').className = 'alloc-btn rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-navy-900';
+        renderEconCharts();
+      });
+      document.getElementById('mode-complete').addEventListener('click', () => {
+        econMode = 'complete';
+        document.getElementById('mode-complete').className = 'alloc-btn rounded-md bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white';
+        document.getElementById('mode-risky').className = 'alloc-btn rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-navy-900';
+        renderEconCharts();
+      });
+    });
+  </script>
+</body>
+</html>
